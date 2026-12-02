@@ -30,8 +30,8 @@ def fetch_live_data(lat, lon):
         "hourly": "temperature_2m,relative_humidity_2m,wind_speed_10m",
         "past_days": 7, "forecast_days": 1, "timezone": "Asia/Kolkata"
     }
-    aqi_res = requests.get("https://open-meteo.com", params=aqi_params).json()
-    weather_res = requests.get("https://open-meteo.com", params=weather_params).json()
+aqi_res = requests.get("https://air-quality-api.open-meteo.com/v1/air-quality", params=aqi_params).json()
+weather_res = requests.get("https://api.open-meteo.com/v1/forecast", params=weather_params).json()
     df = pd.merge(pd.DataFrame(aqi_res['hourly']), pd.DataFrame(weather_res['hourly']), on='time')
     df['time'] = pd.to_datetime(df['time'])
     return df.dropna().reset_index(drop=True)
